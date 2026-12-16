@@ -32,7 +32,7 @@ export default function HeroCarouselClient() {
         aria-label="Featured highlights"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative h-[460px] sm:h-[500px] lg:h-[540px] bg-text-950 text-background-50 overflow-hidden border-b border-background-300 flex items-center"
+        className="relative hero-viewport-height bg-text-950 text-background-50 overflow-hidden flex items-center"
       >
         {/* Smooth Cross-Fading Botanical & Scholarly Background Photos */}
         <div className="absolute inset-0">

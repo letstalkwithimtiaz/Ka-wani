@@ -218,7 +218,7 @@ export default function GuidelinesTabsClient() {
 
           <div className="space-y-4 text-base text-text-950 leading-relaxed">
             <p>
-              <strong>{SITE_CONFIG.journalName}</strong> operates under a <strong>Diamond Open Access</strong> model supported by institutional endowment and KA WANI Academic Press. Readers worldwide may read, download, copy, distribute, print, search, or link to full-text PDFs without subscription barriers or registration walls.
+              <strong>{SITE_CONFIG.journalName}</strong> operates under a <strong>Diamond Open Access</strong> model supported by institutional endowment and Khursheed Wani Academic Press. Readers worldwide may read, download, copy, distribute, print, search, or link to full-text PDFs without subscription barriers or registration walls.
             </p>
             <p>
               <strong>Author Copyright Retention:</strong> Authors retain full copyright of their published work and grant the journal a non-exclusive license to publish and archive the version of record under the Creative Commons Attribution 4.0 International License (CC BY 4.0).

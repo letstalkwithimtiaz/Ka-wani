@@ -9,13 +9,12 @@ import {
 } from '@/src/data/mockData';
 import HeroCarouselClient from '@/src/components/HeroCarouselClient';
 import IndexingMarquee from '@/src/components/IndexingMarquee';
-import SectionDivider from '@/src/components/SectionDivider';
 import RevealOnScroll from '@/src/components/RevealOnScroll';
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.journalName} | Academic Books & Connected OJS Journals`,
   description:
-    'KA WANI — Introduction portal to published books, connected Open Journal Systems (OJS) journals, latest announcements, and scholarly services.',
+    'Khursheed Wani Journal — Introduction portal to published books, connected Open Journal Systems (OJS) journals, latest announcements, and scholarly services.',
   alternates: {
     canonical: '/',
   },
@@ -40,13 +39,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
 
-      {/* 1. Fixed-Height Hero Carousel */}
+      {/* 1. Full-Viewport Hero Carousel (calculated against header height) */}
       <HeroCarouselClient />
 
       {/* 1b. Horizontal Publisher & Indexing Platforms Marquee (200px height with names + colored icons) */}
       <IndexingMarquee />
-
-      <SectionDivider />
 
       {/* 2. What Is New (Intro) — 10 Compact Notices with Glowing Gradient + NEW Badges */}
       <section
@@ -55,7 +52,7 @@ export default function HomePage() {
         className="bg-background-50 py-16"
       >
         <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-background-300">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
             <div className="space-y-2">
               <h2
                 id="what-is-new-heading"
@@ -125,16 +122,14 @@ export default function HomePage() {
         </RevealOnScroll>
       </section>
 
-      <SectionDivider />
-
       {/* 3. What We Offer (Intro) — Concise Stacked Vertical Grid Linking to Dedicated Services Page */}
       <section
         id="what-we-offer"
         aria-labelledby="what-we-offer-heading"
-        className="bg-background-100 py-16"
+        className="bg-background-100/70 py-16"
       >
         <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-background-300">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
             <div className="space-y-2">
               <h2
                 id="what-we-offer-heading"
@@ -184,8 +179,6 @@ export default function HomePage() {
         </RevealOnScroll>
       </section>
 
-      <SectionDivider />
-
       {/* 4. Important Links — Multi-Page Portal Directory (Intro Cards to Dedicated Pages) */}
       <section
         id="important-links"
@@ -193,7 +186,7 @@ export default function HomePage() {
         className="bg-background-50 py-16"
       >
         <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 pb-4 border-b border-background-300">
+          <div className="space-y-2 pb-4">
             <h2
               id="important-links-heading"
               className="text-2xl sm:text-3xl font-bold text-text-950"

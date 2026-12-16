@@ -2,8 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { BookOpen, ExternalLink, Menu, X } from 'lucide-react';
-import { OJS_EXTERNAL_URL, SITE_CONFIG } from '@/src/data/mockData';
+import { Menu, X } from 'lucide-react';
 
 export default function SiteHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -34,18 +33,13 @@ export default function SiteHeader() {
       className="relative z-40 w-full bg-primary-50 border-b border-background-300 shadow-xs"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 lg:h-[120px] flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 sm:gap-4 group min-w-0">
-          <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-primary-500 group-hover:bg-primary-600 text-text-950 flex items-center justify-center shrink-0 shadow-sm transition-all duration-200 group-hover:-translate-y-0.5">
-            <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+        <Link href="/" className="group min-w-0 inline-flex flex-col justify-center">
+          <span className="font-heading font-bold text-2xl sm:text-3xl text-text-950 tracking-tight leading-tight group-hover:text-accent-800 transition-colors truncate">
+            Khursheed Wani
           </span>
-          <div className="min-w-0 space-y-0.5">
-            <p className="font-heading font-bold text-xl sm:text-2xl text-text-950 tracking-tight leading-none truncate">
-              {SITE_CONFIG.journalName}
-            </p>
-            <p className="text-xs sm:text-sm text-accent-800 font-bold truncate">
-              Academic Books &amp; Scholarly Publishing
-            </p>
-          </div>
+          <span className="font-heading font-bold text-base sm:text-xl text-accent-800 tracking-wide leading-tight truncate">
+            Journal
+          </span>
         </Link>
 
         <button
@@ -64,16 +58,16 @@ export default function SiteHeader() {
         <div className="border-t border-background-200 bg-background-50 shadow-lg">
           <nav
             aria-label="Site Directory"
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3"
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-base">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-base">
               {[
                 { label: 'Home', href: '/' },
+                { label: 'Journals', href: '/journals/' },
                 { label: 'What Is New', href: '/news/' },
                 { label: 'What We Offer', href: '/services/' },
                 { label: 'Books & Editions', href: '/books/' },
-                { label: 'Latest Journals', href: '/journals/' },
-                { label: 'About KA WANI', href: '/about/' },
+                { label: 'About', href: '/about/' },
                 { label: 'Editorial Board', href: '/editorial-board/' },
                 { label: 'Author Guidelines', href: '/author-guidelines/' },
                 { label: 'Contact', href: '/contact/' },
@@ -87,19 +81,6 @@ export default function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-            </div>
-
-            <div className="pt-2 border-t border-background-200 flex justify-start">
-              <a
-                href={OJS_EXTERNAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setDrawerOpen(false)}
-                className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50 shadow-sm"
-              >
-                <span>Open Connected OJS Journal Platform</span>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
             </div>
           </nav>
         </div>

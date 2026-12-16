@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.shortTitle}`,
   },
   description:
-    'KA WANI — Peer-reviewed open-access biological sciences journal and personal academic research portal of Prof. Alistair R. Vance, publishing original research, monographs, and reviews.',
+    'Khursheed Wani Journal — Peer-reviewed open-access biological sciences journal and academic publishing portal, featuring original research, monographs, and reviews.',
   openGraph: {
     type: 'website',
     locale: 'en_GB',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
         url: '/images/hero-cellular-biology.jpg',
         width: 1200,
         height: 675,
-        alt: 'Microscopic botanical vascular tissue illustration for KA WANI',
+        alt: 'Microscopic botanical vascular tissue illustration for Khursheed Wani Journal',
       },
     ],
   },

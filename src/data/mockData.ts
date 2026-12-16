@@ -65,9 +65,13 @@ export interface Announcement {
   id: string;
   slug: string;
   date: string;
+  category: string;
+  readTime: string;
+  authorDesk: string;
   title: string;
   summary: string;
   details: string[];
+  highlights: { label: string; value: string }[];
   actionLabel: string;
   actionHref: string;
 }
@@ -90,10 +94,10 @@ export const OJS_EXTERNAL_URL =
   'https://playful-darkgreen-turkey-58.hostingersite.com/index.php/alifbookstore/index';
 
 export const SITE_CONFIG = {
-  journalName: 'KA WANI',
+  journalName: 'Khursheed Wani Journal',
   journalSeries: 'Annals of Integrative Biology & Life Sciences',
-  shortTitle: 'KA WANI',
-  portalTitle: 'KA WANI · Biological Research & Publishing Portal',
+  shortTitle: 'Khursheed Wani Journal',
+  portalTitle: 'Khursheed Wani Journal · Biological Research & Publishing Portal',
   tagline: 'Peer-Reviewed Open-Access Scholarship in Molecular, Cellular & Ecological Life Sciences',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://profbioresearch.com',
   editorialEmail: 'editor@profbioresearch.com',
@@ -101,9 +105,9 @@ export const SITE_CONFIG = {
   issnPrint: 'ISSN: 3008-XXXX (Print)',
   issnOnline: 'e-ISSN: 3008-XXXY (Online)',
   issnCompact: 'ISSN: 3008-XXXX',
-  publisher: 'KA WANI Academic Press · Biological Research Division',
+  publisher: 'Khursheed Wani Academic Press · Biological Research Division',
   officeAddress: 'Institute of Molecular & Integrative Biology, King’s Buildings Campus, Edinburgh EH9 3BF, United Kingdom',
-  copyrightNotice: '© 2026 KA WANI (Prof. Alistair R. Vance Research Portal). Content licensed under CC BY 4.0.',
+  copyrightNotice: '© 2026 Khursheed Wani Journal. Content licensed under CC BY 4.0.',
 };
 
 export const PROFESSOR_PROFILE = {
@@ -906,13 +910,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-1',
     slug: 'direct-hardcover-orders-rhizobacteria-monograph',
     date: '10 December 2026',
+    category: 'Monograph Release',
+    readTime: '4 min read',
+    authorDesk: 'Editorial & Book Distribution Desk',
     title: 'Signed Hardcover Copies of Rhizobacteria: Symbiotic Root Signaling Now Available',
     summary:
       'Individual readers, university libraries, and research laboratories may now request signed hardcover or paperback editions directly through the author desk.',
     details: [
-      'First-edition hardcover copies (342 pages, ISBN 978-1-915482-14-3) are shipped directly from Edinburgh upon confirmation with Prof. Alistair R. Vance.',
-      'Institutional purchase orders, departmental reading-list sets (5+ copies), and international courier shipping quotes are arranged promptly via the contact form or direct editorial email.',
-      'Each order includes a printed errata bookmark and complimentary reference index sheet.',
+      'First-edition hardcover copies (342 pages, ISBN 978-1-915482-14-3) are shipped directly from our Edinburgh publishing desk upon confirmation. Each binding is sewn on archival acid-free paper designed for heavy laboratory and reference library use.',
+      'The monograph examines root exudate chemotaxis, rhizobial nodulation factors, auxin–cytokinin signaling pathways, and field-scale inoculant stability across variable temperate soil moisture regimes.',
+      'Institutional purchase orders, departmental reading-list sets (5+ copies), and international tracked courier shipping quotes are arranged promptly via the contact form or direct editorial email.',
+      'Every direct order during the inaugural winter dispatch includes a printed errata bookmark, full taxonomic index leaflet, and optional personal inscription.',
+    ],
+    highlights: [
+      { label: 'ISBN-13', value: '978-1-915482-14-3' },
+      { label: 'Extent & Binding', value: '342 Pages · Hardcover & Paperback' },
+      { label: 'Direct Price', value: '£48 / $62 (excl. courier)' },
+      { label: 'Fulfillment', value: 'Direct Dispatch from Edinburgh' },
     ],
     actionLabel: 'Contact Author to Order',
     actionHref: '/contact/?book=Rhizobacteria%3A%20Symbiotic%20Root%20Signaling%20%26%20Plant%20Growth',
@@ -921,12 +935,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-2',
     slug: 'wani-inventum-live-ojs-journal-portal',
     date: '28 November 2026',
+    category: 'Journal Portal',
+    readTime: '3 min read',
+    authorDesk: 'Khursheed Wani Journal · OJS Team',
     title: 'Wani Inventum Latest Issues Live on Connected OJS Journal Platform',
     summary:
       'All latest journal issues, announcements, and open-access archives can now be accessed directly through the linked OJS journal system.',
     details: [
-      'Visitors can navigate straight from the Latest Journals section to read full current issues, back-issue archives, and editorial announcements hosted on Open Journal Systems.',
-      'No separate registration is required to read published open-access journal editions online.',
+      'Visitors can navigate straight from the Journals directory to read full current issues, back-issue archives, and editorial announcements hosted on Open Journal Systems (OJS).',
+      'All published research articles and review syntheses remain immediately open access without subscription paywalls or reader registration walls, supporting transparent scholarly reuse and institutional cataloging.',
+      'Authors preparing manuscripts or tracking active submissions can also reach the OJS editorial desk directly from the journal portal links provided across our site.',
+      'Metadata records on the connected OJS instance support standardized bibliographic citation export and persistent archival indexing.',
+    ],
+    highlights: [
+      { label: 'Platform', value: 'Open Journal Systems (OJS)' },
+      { label: 'Publication Series', value: 'Wani Inventum' },
+      { label: 'Access Model', value: 'Open Access (No Reader Paywall)' },
+      { label: 'Archives', value: 'Current & Historical Issues Live' },
     ],
     actionLabel: 'Open Live OJS Journal',
     actionHref: 'https://playful-darkgreen-turkey-58.hostingersite.com/index.php/alifbookstore/index',
@@ -935,12 +960,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-3',
     slug: 'ethnomedicinal-flora-field-atlas-second-printing',
     date: '14 November 2026',
+    category: 'Second Printing',
+    readTime: '4 min read',
+    authorDesk: 'Natural History & Field Atlas Desk',
     title: 'Second Printing Released for Ethnomedicinal Flora & Phytochemical Bioactivity',
     summary:
       'Following strong interest from botany departments and natural-history collectors, the illustrated field atlas returns to stock in linen hardcover.',
     details: [
-      'The 296-page volume features full-plate botanical illustrations, leaf-venation keys, and comparative phytochemical notes prepared over six years of field research.',
-      'To reserve a personal or library copy, reach out via the Contact page with your delivery address and preferred binding.',
+      'The 296-page volume pairs full-plate herbarium illustrations and leaf-venation morphometric keys with comparative LC-MS secondary metabolite profiles prepared over six years of field research.',
+      'This second printing incorporates updated vernacular nomenclature tables, expanded phytochemical cross-references for phenolic glycosides and monoterpenes, and reinforced cloth boards.',
+      'Botany instructors, pharmacognosy researchers, and specialist collectors may reserve individual or classroom sets through the Contact page by specifying destination country and preferred shipping speed.',
+      'Complimentary high-resolution specimen errata sheets are available on request for holders of the 2025 first printing.',
+    ],
+    highlights: [
+      { label: 'ISBN-13', value: '978-1-915482-08-2' },
+      { label: 'Extent & Plates', value: '296 Pages · Full Botanical Plates' },
+      { label: 'Binding', value: 'Illustrated Linen Hardcover' },
+      { label: 'Direct Price', value: '£42 / $55' },
     ],
     actionLabel: 'Inquire About This Book',
     actionHref: '/contact/?book=Ethnomedicinal%20Flora%20%26%20Phytochemical%20Bioactivity',
@@ -949,12 +985,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-4',
     slug: 'university-library-bulk-acquisitions-2027',
     date: '02 November 2026',
+    category: 'Library & Course Orders',
+    readTime: '3 min read',
+    authorDesk: 'Institutional Supply Office',
     title: 'Institutional & Library Acquisition Pricing for 2027 Course Adoption',
     summary:
-      'Faculty coordinators and academic librarians can request inspection copies and multi-volume invoice quotations directly from the author.',
+      'Faculty coordinators and academic librarians can request inspection copies and multi-volume invoice quotations directly from the editorial desk.',
     details: [
-      'Course instructors evaluating KA WANI monographs for graduate seminars in plant physiology, ecology, or taxonomy qualify for desk review copies.',
-      'Write directly to editor@profbioresearch.com or submit an inquiry using the Contact Author form specifying course title and estimated enrollment.',
+      'Course instructors evaluating Khursheed Wani Journal monographs for 2027 graduate seminars in plant physiology, soil ecology, or taxonomic botany qualify for complimentary desk inspection copies.',
+      'Departmental acquisitions teams ordering five or more copies of any single title receive tiered institutional discounts along with official PDF pro-forma invoices compatible with university procurement systems.',
+      'Consolidated pallet and tracked courier shipments can be scheduled prior to semester start dates across the United Kingdom, Europe, North America, and Asia-Pacific.',
+      'Write directly to editor@profbioresearch.com or submit a Library Bulk request on the Contact page specifying course name, ISBNs, and estimated student enrollment.',
+    ],
+    highlights: [
+      { label: 'Eligibility', value: 'University Libraries & Faculty Seminars' },
+      { label: 'Minimum Bulk Tier', value: '5+ Copies per Title' },
+      { label: 'Invoicing', value: 'Official Pro-Forma & PO Accepted' },
+      { label: 'Lead Time', value: '2–3 Weeks International Delivery' },
     ],
     actionLabel: 'Request Library Quote',
     actionHref: '/contact/',
@@ -963,12 +1010,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-5',
     slug: 'wetlands-edited-volume-contributor-acknowledgements',
     date: '19 October 2026',
+    category: 'Edited Collection',
+    readTime: '4 min read',
+    authorDesk: 'Ecology & Conservation Editorial Office',
     title: 'Wetlands: Biodiversity, Monitoring & Adaptive Management — Print Edition Notice',
     summary:
       'Print distribution and chapter availability notice for the 418-page international edited collection covering freshwater and coastal restoration.',
     details: [
-      'Edited alongside twenty-two field ecologists, this volume documents practical macrophyte monitoring protocols, wetland carbon accounting, and estuarine conservation cases.',
-      'Single copies and institutional library orders can be requested directly through the author contact desk.',
+      'Edited in collaboration with twenty-two field ecologists, this volume documents practical macrophyte zonation protocols, diatom bioindicators, eDNA metabarcoding workflows, and estuarine blue-carbon accounting.',
+      'Contributors and participating field stations receive priority print allocation, while institutional reference libraries and environmental agencies can order cloth hardcover editions directly.',
+      'Chapters cover both temperate peatland methane flux benchmarks and tropical mangrove sediment stabilization case studies across four continents.',
+      'Reach out through the Contact page with your book title and shipping details to confirm current stock availability.',
+    ],
+    highlights: [
+      { label: 'ISBN-13', value: '978-1-915482-19-8' },
+      { label: 'Extent', value: '418 Pages · Cloth Hardcover' },
+      { label: 'Contributors', value: '22 International Field Ecologists' },
+      { label: 'Direct Price', value: '£54 / $69' },
     ],
     actionLabel: 'Order Print Edition',
     actionHref: '/contact/?book=Wetlands%3A%20Biodiversity%2C%20Monitoring%20%26%20Adaptive%20Management',
@@ -977,12 +1035,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-6',
     slug: 'edinburgh-autumn-colloquium-author-lectures',
     date: '04 October 2026',
+    category: 'Lectures & Seminars',
+    readTime: '3 min read',
+    authorDesk: 'Academic Outreach & Events',
     title: 'Autumn Lecture Schedule & Visiting Academic Seminars in Edinburgh',
     summary:
       'Dates for upcoming faculty colloquia, book-signing talks, and doctoral workshops hosted at King’s Buildings Campus.',
     details: [
-      'Prof. Alistair R. Vance welcomes invitations for university keynote lectures, book discussions, and collaborative ecological research panels across the 2026–2027 academic calendar.',
-      'Please contact the office at least four weeks prior to proposed seminar dates.',
+      'Khursheed Wani Journal editorial leadership welcomes invitations for university keynote lectures, monograph colloquia, and doctoral research methodology workshops across the 2026–2027 academic calendar.',
+      'Sessions examine chromatin-linked stress memory in temperate cereals, reproducible plant phenotyping pipelines, and open-access academic publishing standards.',
+      'Visiting faculty and postgraduate cohorts attending in Edinburgh may request signed copies of current monographs in advance of seminar dates.',
+      'Please contact the editorial office at least four weeks prior to proposed speaking or workshop dates.',
+    ],
+    highlights: [
+      { label: 'Primary Venue', value: 'King’s Buildings Campus, Edinburgh' },
+      { label: 'Calendar Window', value: '2026–2027 Academic Sessions' },
+      { label: 'Formats', value: 'Keynotes, Seminars & Doctoral Workshops' },
+      { label: 'Advance Notice', value: 'Minimum 4 Weeks Requested' },
     ],
     actionLabel: 'Invite or Contact Author',
     actionHref: '/contact/',
@@ -991,12 +1060,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-7',
     slug: 'cellular-resilience-vol6-compendium-preorders',
     date: '22 September 2026',
+    category: 'Archival Compendium',
+    readTime: '3 min read',
+    authorDesk: 'Khursheed Wani Academic Press',
     title: 'Archival Hardbound Orders Open for Cellular Resilience & Epigenetic Memory',
     summary:
       'Collected peer-reviewed studies in plant and organelle genomics are now bound in a 318-page linen reference edition.',
     details: [
-      'Edited by Prof. Alistair R. Vance and Dr. Elena Rostova, this archival compendium brings together flagship investigations on aquaporin phosphorylation, polyploid editing, and mitochondrial plasticity.',
-      'Individual scholars and university libraries may request copies directly via the author contact desk.',
+      'This archival hardbound compendium brings together flagship studies on aquaporin phosphorylation, multiplex prime editing in polyploid crops, mitochondrial respirasome cryo-tomography, and single-cell mycorrhizal atlases.',
+      'Designed as a permanent departmental reference work, the Volume 6 compendium preserves complete high-resolution microscopy plates and structured summary tables in print.',
+      'Individual researchers and institutional serials librarians can place direct acquisition requests via the Contact page.',
+      'Digital open-access versions of individual chapters remain freely discoverable through our connected journal archive.',
+    ],
+    highlights: [
+      { label: 'ISBN-13', value: '978-1-915482-22-8' },
+      { label: 'Extent', value: '318 Pages · Archival Hardbound' },
+      { label: 'Series', value: 'Volume 6 Annual Compendium' },
+      { label: 'Direct Price', value: '£45 / $58' },
     ],
     actionLabel: 'Request Archival Copy',
     actionHref: '/contact/?book=Cellular%20Resilience%20%26%20Epigenetic%20Memory%20(Vol.%206%20Compendium)',
@@ -1005,12 +1085,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-8',
     slug: 'international-courier-dispatch-academic-editions',
     date: '09 September 2026',
+    category: 'Distribution Update',
+    readTime: '3 min read',
+    authorDesk: 'Fulfillment & Logistics Desk',
     title: 'Worldwide Tracked Courier Dispatch Added for Direct Author Book Orders',
     summary:
       'Readers across Europe, North America, Asia-Pacific, and the Middle East can now request consolidated tracked shipping on all print titles.',
     details: [
-      'All hardcover monographs and illustrated atlases are packed in protective archival sleeves and dispatched directly from Edinburgh.',
-      'Include your postal destination when writing to the author desk to receive an itemized shipping and invoice confirmation.',
+      'All hardcover monographs and illustrated botanical atlases are individually wrapped in moisture-resistant archival sleeves and corner-protected boxes before leaving Edinburgh.',
+      'Tracked courier options now cover standard air-parcel and express academic institutional delivery with customs-ready bibliographic invoice documentation included inside every parcel.',
+      'Multi-book orders placed in a single inquiry qualify for combined single-parcel freight calculation to reduce per-volume shipping costs.',
+      'Include your full postal address and telephone number in your order inquiry to receive an accurate courier quotation.',
+    ],
+    highlights: [
+      { label: 'Dispatch Origin', value: 'Edinburgh, United Kingdom' },
+      { label: 'Coverage', value: 'UK, EU, North America, APAC & MENA' },
+      { label: 'Tracking', value: 'End-to-End Insured Courier Waybill' },
+      { label: 'Packaging', value: 'Archival Moisture-Sealed Board' },
     ],
     actionLabel: 'Arrange Book Dispatch',
     actionHref: '/contact/',
@@ -1019,12 +1110,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-9',
     slug: 'author-guidelines-2026-revised-monograph-format',
     date: '26 August 2026',
+    category: 'Editorial Policy',
+    readTime: '4 min read',
+    authorDesk: 'Editorial Standards Committee',
     title: 'Updated Formatting & Citation Notes for Edited Volume Contributors',
     summary:
       'Chapter contributors and guest co-editors can consult revised reference formatting and figure resolution checklists.',
     details: [
-      'Revised guidelines cover botanical nomenclature verification, voucher specimen citations, and high-resolution plate preparation for print editions.',
-      'Downloadable checklists and direct editorial support remain accessible year-round.',
+      'Updated contributor guidelines standardize binomial botanical nomenclature checks, voucher herbarium specimen identifiers, and 600-dpi figure plate specifications for print monographs.',
+      'All submitted manuscripts undergo rigorous double-blind evaluation alongside transparent COPE publication ethics and FAIR data availability statements.',
+      'Authors preparing chapters or journal submissions can inspect step-by-step formatting tabs and download specimen IMRaD templates directly on our Author Guidelines page.',
+      'Questions regarding custom multi-plate taxonomy figures or dataset repositories may be directed to submissions@profbioresearch.com.',
+    ],
+    highlights: [
+      { label: 'Edition Standard', value: '2026 Monograph & Journal Guide' },
+      { label: 'Review Model', value: 'Double-Blind Peer Review' },
+      { label: 'Figure Spec', value: 'Minimum 300–600 DPI Archival' },
+      { label: 'Ethics Framework', value: 'COPE & FAIR Compliant' },
     ],
     actionLabel: 'Read Author Guidelines',
     actionHref: '/author-guidelines/',
@@ -1033,12 +1135,23 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: 'ann-10',
     slug: 'botanical-microscopy-plate-archive-released',
     date: '11 August 2026',
+    category: 'Reference Plates',
+    readTime: '3 min read',
+    authorDesk: 'Microscopy & Herbarium Archive',
     title: 'Botanical Venation & Microscopy Specimen Plates Included in Current Editions',
     summary:
       'Newly photographed herbarium and optical microscopy reference plates accompany the 2026 monograph series.',
     details: [
-      'Each specimen plate documents leaf venation morphology, stomatal density metrics, and vascular staining benchmarks used in graduate plant physiology seminars.',
-      'Inquire through the Contact page for classroom reproduction permissions.',
+      'Each specimen plate documents leaf venation morphology, stomatal density benchmarks, and vascular staining contrasts curated for graduate plant physiology and comparative anatomy seminars.',
+      'Printed plates utilize high-density satin archival ink formulations calibrated for accurate botanical color fidelity under laboratory illumination.',
+      'Departmental educators wishing to reproduce select microscopy plates in printed course packs may request non-commercial academic permission directly through our Contact desk.',
+      'Original voucher citations and magnification scales appear beneath every published figure.',
+    ],
+    highlights: [
+      { label: 'Collection', value: '2026 Botanical & Microscopy Series' },
+      { label: 'Print Quality', value: 'Calibrated Archival Color Plates' },
+      { label: 'Teaching Use', value: 'Academic Permissions Available' },
+      { label: 'Licensing', value: 'CC BY 4.0 (Journal Figures)' },
     ],
     actionLabel: 'Contact for Permissions',
     actionHref: '/contact/',
@@ -1118,7 +1231,7 @@ export interface BookItem {
 export const BOOKS_CATALOG: BookItem[] = [
   {
     id: 'book-1',
-    imprint: 'KA WANI Monographs',
+    imprint: 'Khursheed Wani Monographs',
     category: 'Monograph',
     title: 'Rhizobacteria: Symbiotic Root Signaling & Plant Growth',
     subtitle: 'Molecular Mechanisms of Rhizosphere Colonization in Temperate Crops',
@@ -1142,7 +1255,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-2',
-    imprint: 'KA WANI Edited Series',
+    imprint: 'Khursheed Wani Edited Series',
     category: 'Edited Volume',
     title: 'Wetlands: Biodiversity, Monitoring & Adaptive Management',
     subtitle: 'Trophic Dynamics, Planktonic Indicators & Carbon Sequestration',
@@ -1166,7 +1279,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-3',
-    imprint: 'KA WANI Natural History',
+    imprint: 'Khursheed Wani Natural History',
     category: 'Field Atlas',
     title: 'Ethnomedicinal Flora & Phytochemical Bioactivity',
     subtitle: 'Taxonomic Venation, Secondary Metabolites & Pharmacognosy',
@@ -1190,7 +1303,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-4',
-    imprint: 'KA WANI Annual Compendium',
+    imprint: 'Khursheed Wani Annual Compendium',
     category: 'Edited Volume',
     title: 'Cellular Resilience & Epigenetic Memory (Vol. 6 Compendium)',
     subtitle: 'Collected Peer-Reviewed Studies in Plant & Organelle Genomics',
@@ -1203,7 +1316,7 @@ export const BOOKS_CATALOG: BookItem[] = [
     availability: 'Available on Request',
     coverImage: '/images/journal-cover-vol6.jpg',
     synopsis:
-      'Hardbound archival compendium of KA WANI Volume 6 featuring chromatin stress memory, polyploid prime editing, and mitochondrial respirasome cryo-tomography.',
+      'Hardbound archival compendium of Khursheed Wani Journal Volume 6 featuring chromatin stress memory, polyploid prime editing, and mitochondrial respirasome cryo-tomography.',
     chapters: [
       'Part I: Chromatin-Linked Aquaporin Drought Memory',
       'Part II: Multiplex Prime Editing in Allopolyploid Brassica',
@@ -1348,7 +1461,7 @@ export const IMPORTANT_LINKS = [
     description: 'Manuscript preparation, peer review, and publishing standards.',
   },
   {
-    label: 'About KA WANI',
+    label: 'About Khursheed Wani Journal',
     href: '/about/',
     description: 'Academic mission, research history, and disciplinary scope.',
   },

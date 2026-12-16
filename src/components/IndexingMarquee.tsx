@@ -124,7 +124,7 @@ export default function IndexingMarquee() {
   return (
     <section
       aria-label="Indexing, Archiving & Discovery Standards"
-      className="bg-primary-50 border-b border-background-300 h-[200px] flex flex-col justify-center overflow-hidden shadow-xs"
+      className="bg-primary-50 h-[200px] flex flex-col justify-center overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-3">
         <h2 className="text-sm font-bold text-text-700 text-center">

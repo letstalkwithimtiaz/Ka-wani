@@ -291,6 +291,26 @@
   }
 }
 
+.hero-viewport-height {
+  height: calc(100vh - 80px);
+  height: calc(100svh - 80px);
+  min-height: 440px;
+}
+
+@media (min-width: 640px) {
+  .hero-viewport-height {
+    height: calc(100vh - 96px);
+    height: calc(100svh - 96px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-viewport-height {
+    height: calc(100vh - 120px);
+    height: calc(100svh - 120px);
+  }
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);

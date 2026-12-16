@@ -6,7 +6,7 @@ import { PROFESSOR_PROFILE, SITE_CONFIG } from '@/src/data/mockData';
 import Breadcrumb from '@/src/components/Breadcrumb';
 
 export const metadata: Metadata = {
-  title: 'About KA WANI & Research Mission',
+  title: 'About Khursheed Wani Journal & Research Mission',
   description: `Learn about the scientific mission, disciplinary scope, and publication history of ${SITE_CONFIG.journalName}, led by ${PROFESSOR_PROFILE.name}.`,
   alternates: {
     canonical: '/about/',
@@ -71,7 +71,7 @@ const HISTORY_TIMELINE = [
 export default function AboutPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About KA WANI' }]} />
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About Khursheed Wani Journal' }]} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
 
       <header className="pb-6 border-b border-background-200 space-y-2">

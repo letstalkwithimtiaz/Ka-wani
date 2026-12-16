@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Search } from 'lucide-react';
+import { Home, Search } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -15,8 +15,8 @@ export default function NotFound() {
           href="/"
           className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50"
         >
-          <BookOpen className="w-4 h-4" aria-hidden="true" />
-          <span>KA WANI Home</span>
+          <Home className="w-4 h-4" aria-hidden="true" />
+          <span>Khursheed Wani Journal Home</span>
         </Link>
         <Link
           href="/journals/"

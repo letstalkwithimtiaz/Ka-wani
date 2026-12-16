@@ -40,7 +40,7 @@ export default function ContactFormClient() {
   };
 
   const mailtoHref = `mailto:${SITE_CONFIG.editorialEmail}?subject=${encodeURIComponent(
-    `[KA WANI ${topic}] Inquiry from ${name || 'Reader'}`
+    `[Khursheed Wani Journal · ${topic}] Inquiry from ${name || 'Reader'}`
   )}&body=${encodeURIComponent(message)}`;
 
   if (submitted) {

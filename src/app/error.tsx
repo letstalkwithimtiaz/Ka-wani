@@ -35,7 +35,7 @@ export default function Error({
           href="/"
           className="btn-base border border-background-300 bg-primary-50 hover:bg-secondary-100 text-text-950"
         >
-          Return to KA WANI Home
+          Return to Khursheed Wani Journal Home
         </Link>
       </div>
     </div>
