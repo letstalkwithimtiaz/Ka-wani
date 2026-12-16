@@ -1,0 +1,6 @@
+{
+  "name": "Annals of Integrative Biology & Life Sciences",
+  "description": "Personal academic research portal and peer-reviewed open-access biological sciences journal led by Prof. Alistair Vance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
