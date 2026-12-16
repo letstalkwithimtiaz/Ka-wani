@@ -5,16 +5,26 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Mail, Send } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/data/mockData';
 
-export default function ContactFormClient() {
+interface ContactFormClientProps {
+  unboxed?: boolean;
+  heading?: string;
+  subheading?: string;
+  defaultTopic?: string;
+}
+
+export default function ContactFormClient({
+  unboxed = false,
+  heading = 'Contact Prof. Alistair R. Vance',
+  subheading = 'Book purchases, institutional orders, seminar invitations, and editorial correspondence.',
+  defaultTopic = 'Book Order',
+}: ContactFormClientProps) {
   const searchParams = useSearchParams();
   const bookParam = searchParams.get('book') || '';
 
   const [prevBookParam, setPrevBookParam] = useState(bookParam);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState(
-    bookParam ? 'Book Order' : 'Book Order'
-  );
+  const [topic, setTopic] = useState(bookParam ? 'Book Order' : defaultTopic);
   const [message, setMessage] = useState(
     bookParam
       ? `Hello Prof. Vance,\n\nI would like to inquire about purchasing a copy of "${bookParam}". Please share payment and shipping details.\n`
@@ -43,17 +53,21 @@ export default function ContactFormClient() {
     `[Khursheed Wani Journal · ${topic}] Inquiry from ${name || 'Reader'}`
   )}&body=${encodeURIComponent(message)}`;
 
+  const wrapperClass = unboxed
+    ? 'space-y-6'
+    : 'bg-primary-50 border border-background-200 rounded-lg p-6 sm:p-8 space-y-5';
+
   if (submitted) {
     return (
-      <div className="bg-primary-50 border border-background-200 rounded-lg p-6 sm:p-8 space-y-4">
+      <div className={wrapperClass}>
         <div className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-100 text-accent-800">
           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
         </div>
         <h2 className="text-xl font-bold text-text-900">
-          Inquiry Prepared for the Author
+          Inquiry Prepared for the Editorial Desk
         </h2>
         <p className="text-base text-text-800 leading-relaxed">
-          Thank you, <strong>{name}</strong>. Send your prepared message directly through your email client so Prof. Alistair R. Vance can reply with purchase, invoice, or dispatch details.
+          Thank you, <strong>{name}</strong>. Send your prepared message directly through your email client so our team can reply promptly with full assistance.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
@@ -79,17 +93,10 @@ export default function ContactFormClient() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-primary-50 border border-background-200 rounded-lg p-6 sm:p-8 space-y-5"
-    >
+    <form onSubmit={handleSubmit} className={wrapperClass}>
       <div className="space-y-1 pb-3 border-b border-background-200">
-        <h2 className="text-xl font-bold text-text-900">
-          Contact Prof. Alistair R. Vance
-        </h2>
-        <p className="text-xs text-text-700">
-          Book purchases, institutional orders, seminar invitations, and editorial correspondence.
-        </p>
+        <h2 className="text-xl font-bold text-text-900">{heading}</h2>
+        <p className="text-xs text-text-700">{subheading}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -134,6 +141,15 @@ export default function ContactFormClient() {
           onChange={(e) => setTopic(e.target.value)}
           className="w-full h-11 px-3.5 rounded-md border border-background-300 bg-background-50 focus:bg-primary-50 text-base text-text-950"
         >
+          <option value="Manuscript Editing & Services">
+            Manuscript Editing, Proofreading &amp; Formatting
+          </option>
+          <option value="Figure & Table Services">
+            Figure Formatting &amp; Table Services
+          </option>
+          <option value="Similarity Review Report">
+            Turnitin Similarity Review &amp; Plagiarism Check
+          </option>
           <option value="Book Order">Book Purchase / Print Edition Order</option>
           <option value="Library Bulk">University Library / Course Bulk Order</option>
           <option value="Journal Inquiry">Journal &amp; OJS Editorial Inquiry</option>
@@ -144,7 +160,7 @@ export default function ContactFormClient() {
 
       <div className="space-y-1.5">
         <label htmlFor="contact-message" className="block text-xs font-bold text-text-900">
-          Message &amp; Delivery Details
+          Message &amp; Manuscript / Delivery Details
         </label>
         <textarea
           id="contact-message"
@@ -152,7 +168,7 @@ export default function ContactFormClient() {
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Specify book title, quantity, delivery destination, or inquiry details..."
+          placeholder="Specify manuscript field, target journal, service needed, or book inquiry details..."
           className="w-full p-3.5 rounded-md border border-background-300 bg-background-50 focus:bg-primary-50 text-base text-text-950"
         />
       </div>
@@ -169,7 +185,7 @@ export default function ContactFormClient() {
           className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50"
         >
           <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Prepare Purchase / Inquiry</span>
+          <span>Submit Inquiry</span>
         </button>
       </div>
     </form>

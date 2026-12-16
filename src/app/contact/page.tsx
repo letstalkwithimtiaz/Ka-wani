@@ -6,15 +6,15 @@ import Breadcrumb from '@/src/components/Breadcrumb';
 import ContactFormClient from '@/src/components/ContactFormClient';
 
 export const metadata: Metadata = {
-  title: 'Editorial Contact',
+  title: 'Contact — Book Orders, Library Supply & Editorial Office',
   description: `Contact the editorial office of ${SITE_CONFIG.journalName} and ${PROFESSOR_PROFILE.name} at the University of Edinburgh.`,
   alternates: {
     canonical: '/contact/',
   },
   openGraph: {
-    title: `Editorial Contact | ${SITE_CONFIG.journalName}`,
+    title: `Contact | ${SITE_CONFIG.journalName}`,
     description:
-      'Editorial office address, manuscript submission email, and academic correspondence form.',
+      'Editorial office address, direct book order inquiries, and academic correspondence form.',
   },
 };
 

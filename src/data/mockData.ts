@@ -1211,6 +1211,7 @@ export const PUBLICATIONS_SHOWCASE: PublicationCardItem[] = [
 
 export interface BookItem {
   id: string;
+  slug: string;
   imprint: string;
   category: 'Monograph' | 'Edited Volume' | 'Field Atlas';
   title: string;
@@ -1231,6 +1232,7 @@ export interface BookItem {
 export const BOOKS_CATALOG: BookItem[] = [
   {
     id: 'book-1',
+    slug: 'rhizobacteria-symbiotic-root-signaling-plant-growth',
     imprint: 'Khursheed Wani Monographs',
     category: 'Monograph',
     title: 'Rhizobacteria: Symbiotic Root Signaling & Plant Growth',
@@ -1255,6 +1257,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-2',
+    slug: 'wetlands-biodiversity-monitoring-adaptive-management',
     imprint: 'Khursheed Wani Edited Series',
     category: 'Edited Volume',
     title: 'Wetlands: Biodiversity, Monitoring & Adaptive Management',
@@ -1279,6 +1282,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-3',
+    slug: 'ethnomedicinal-flora-phytochemical-bioactivity',
     imprint: 'Khursheed Wani Natural History',
     category: 'Field Atlas',
     title: 'Ethnomedicinal Flora & Phytochemical Bioactivity',
@@ -1303,6 +1307,7 @@ export const BOOKS_CATALOG: BookItem[] = [
   },
   {
     id: 'book-4',
+    slug: 'cellular-resilience-epigenetic-memory-vol-6-compendium',
     imprint: 'Khursheed Wani Annual Compendium',
     category: 'Edited Volume',
     title: 'Cellular Resilience & Epigenetic Memory (Vol. 6 Compendium)',
@@ -1390,36 +1395,93 @@ export const PARTNER_INSTITUTIONS = [
   },
 ];
 
-export const WHAT_WE_OFFER = [
+export interface ServiceDetailItem {
+  slug: string;
+  number: string;
+  title: string;
+  description: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
+
+export const SERVICES_INTRO_CONTENT = {
+  headline: 'Good editing leads to a great manuscript',
+  reachOutPrompt:
+    'Do you need help preparing or improving your manuscript for submission to a journal or a book?',
+  reachOutLinkText: 'Click here to reach us.',
+  leadParagraphs: [
+    'World Biologica offers a full range of pre-submission manuscript preparation services to help you maximize the impact of your research and improve the quality of your manuscript. Our list of services includes English language editing, translation with editing, manuscript formatting, plagiarism check and removal, as well as technical review.',
+    'A research paper editing, particularly PhD thesis editing will be better off when done by experts of the field who have a command over the language. World Biologica does just that for scientific paper editing, we employ experts in the field, who are either native English speakers or have studied in mainland Europe or the US. Any academic paper editing process must go through multiple revisions while maintaining the crux of the content within.',
+    'Our publishing/editing consultancy can lend a hand, share our ideas and add our expertise to yours. Whatever you need to help you through your ever-growing to-do list, identify the next great thing, or forge a new frontier.',
+    'World Biologica is a full-service publishing consultancy offering a broad range of solutions in scholarly publishing. Our goal from the start has been to develop the expertise needed to serve most if not all of our clients’ needs in one shop; to ensure that every deliverable is custom, targeted, and actionable and our recommendations are authoritative and evidence-based; and absolutely to provide you with highly personalized and professional attention every step along the way.',
+  ],
+  packageBanner: 'Editing, Proofreading and Formatting – All included in a single fee!',
+  closingPrompt:
+    'Do you need assistance in writing a manuscript for publication in a journal or book? Fill the form below and one of our experts will get in touch with you soon.',
+};
+
+export const WHAT_WE_OFFER: ServiceDetailItem[] = [
   {
-    title: 'Direct Author Book Editions',
+    slug: 'proofreading-and-editing',
+    number: '01.',
+    title: 'Proofreading along with editing for a flawless document',
     description:
-      'Order hardcover monographs, illustrated field atlases, and signed collector copies directly from Prof. Alistair R. Vance with transparent pricing and ISBN details.',
+      'Your document is professionally edited and proofread by language specialists who are native speakers of English. Our editors have knowledge of a variety of professional and academic fields, and are qualified to expertly refine your particular type of document. We will ensure your work is free from all English language errors (in grammar, punctuation, spelling, and typography) and has an improved style, clarity, sentence structure, and coherence.',
+    paragraphs: [
+      'Your document is professionally edited and proofread by language specialists who are native speakers of English. Our editors have knowledge of a variety of professional and academic fields, and are qualified to expertly refine your particular type of document. We will ensure your work is free from all English language errors (in grammar, punctuation, spelling, and typography) and has an improved style, clarity, sentence structure, and coherence.',
+    ],
   },
   {
-    title: 'University & Library Bulk Supply',
+    slug: 'how-it-works',
+    number: '02.',
+    title: 'How it Works',
     description:
-      'Dedicated institutional invoicing, desk review copies for faculty instructors, and multi-copy course adoption sets for university libraries.',
+      'Experts and professionals selected according to your field of study, with native-speaker editing, 365-day free re-editing support, customized cover letters, and reference formatting.',
+    bullets: [
+      'Experts and professionals selected according to your field of study.',
+      'Free re-edit or money back in case of rejection based on language.',
+      'Editing by native speakers',
+      'High-speed turnaround',
+      'Free re-editing support for 365 days',
+      'Focus on logic, structure and the flow of content',
+      'Manuscript formatting as per journal/book requirements',
+      'References are edited',
+      'Reference check for consistency, completeness and structure',
+      'Cover Letter customized for journal submission',
+      'Detailed language check: spelling, grammar, sentence structures and terminology',
+      'Make your manuscript sound more professional',
+    ],
   },
   {
-    title: 'Connected OJS Journal Access',
+    slug: 'figure-services',
+    number: '03.',
+    title: 'Figure Services',
     description:
-      'Seamless direct access to Wani Inventum and archived journal editions hosted on our live Open Journal Systems (OJS) platform.',
+      'Our Figure Formatting service generates publication-ready figures that conform to your chosen journal’s/publisher’s specifications based on your images, graphs, and diagrams. This includes changes to file type, resolution, color space, font, scale, line weights, and layout (to improve readability and professional appearance). After your figures have been formatted, you can ask an unlimited number of questions about the work we have completed. Our team also ensures to deliver you the copyright-free and original illustrations.',
+    paragraphs: [
+      'Our Figure Formatting service generates publication-ready figures that conform to your chosen journal’s/publisher’s specifications based on your images, graphs, and diagrams. This includes changes to file type, resolution, color space, font, scale, line weights, and layout (to improve readability and professional appearance). After your figures have been formatted, you can ask an unlimited number of questions about the work we have completed. Our team also ensures to deliver you the copyright-free and original illustrations.',
+    ],
   },
   {
-    title: 'Edited Volume & Chapter Publishing',
+    slug: 'table-services',
+    number: '04.',
+    title: 'Table Services',
     description:
-      'Collaborate on thematic monographs, conference proceedings, and specialist botanical volumes curated with international scholars.',
+      'Our Tables service helps you present your data clearly with properly formatted tables that adhere to your target journal’s/publisher’s guidelines. Let our team of scientifically-trained illustrators adjust the layout, font, spacing, borders, and shading of your tables to accurately and efficiently communicate your results.',
+    paragraphs: [
+      'Our Tables service helps you present your data clearly with properly formatted tables that adhere to your target journal’s/publisher’s guidelines. Let our team of scientifically-trained illustrators adjust the layout, font, spacing, borders, and shading of your tables to accurately and efficiently communicate your results.',
+    ],
   },
   {
-    title: 'Seminars, Lectures & Advisory',
+    slug: 'similarity-review-report',
+    number: '05.',
+    title: 'Similarity Review Report',
     description:
-      'Book guest keynote lectures, laboratory workshops, and external doctoral thesis consultations with the author.',
-  },
-  {
-    title: 'Editorial Guidance & Author Support',
-    description:
-      'Clear manuscript guidelines, peer-review transparency, and direct correspondence with our Edinburgh editorial office.',
+      'We use Turnitin software to help you identify passages in your manuscript that could be flagged by journals for accidental plagiarism and strive to remove the entire similarity index with 0% plagiarism (T&C applied).',
+    paragraphs: [
+      'Have you properly acknowledged and cited other authors’ work in your manuscript? It can be hard to keep track, but failure to do so is viewed by journals as unethical and often leads to rejection. Using our Plagiarism Check Services is a great way to avoid accidental plagiarism.',
+      'We use Turnitin software to help you identify passages in your manuscript that could be flagged by journals for accidental plagiarism. You will receive a Turnitin assessment and a report that will guide you in making it clear in your manuscript where you are building on the work of others. Moreover, our team strives to remove the entire similarity index and deliver you the original content with 0% plagiarism (T&C applied).',
+    ],
   },
 ];
 
@@ -1429,6 +1491,21 @@ export const IMPORTANT_LINKS = [
     href: 'https://playful-darkgreen-turkey-58.hostingersite.com/index.php/alifbookstore/index',
     description: 'Read Wani Inventum issues live on Open Journal Systems.',
     external: true,
+  },
+  {
+    label: 'Services',
+    href: '/services/',
+    description: 'Detailed guide to book orders, library supply, and publishing services.',
+  },
+  {
+    label: 'Books',
+    href: '/books/',
+    description: 'Browse published monographs, edited volumes, and field atlases.',
+  },
+  {
+    label: 'What Is New',
+    href: '/news/',
+    description: 'Latest publishing notices, book releases, and announcements.',
   },
   {
     label: 'Editorial Board',
@@ -1441,12 +1518,12 @@ export const IMPORTANT_LINKS = [
     description: 'Manuscript preparation, peer review, and publishing standards.',
   },
   {
-    label: 'About Khursheed Wani Journal',
+    label: 'About',
     href: '/about/',
     description: 'Academic mission, research history, and disciplinary scope.',
   },
   {
-    label: 'Contact Author',
+    label: 'Contact',
     href: '/contact/',
     description: 'Order print books, arrange library supply, or message the desk.',
   },
@@ -1458,6 +1535,10 @@ export function getPaperBySlug(slug: string): Paper | undefined {
 
 export function getAnnouncementBySlug(slug: string): Announcement | undefined {
   return ANNOUNCEMENTS.find((item) => item.slug === slug);
+}
+
+export function getBookBySlug(slug: string): BookItem | undefined {
+  return BOOKS_CATALOG.find((book) => book.slug === slug);
 }
 
 export function getCurrentIssuePapers(): Paper[] {

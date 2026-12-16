@@ -60,14 +60,24 @@ export default function SiteHeader() {
     return pathname?.startsWith(item.href);
   };
 
-  const isMoreActive = MORE_NAV_ITEMS.some((item) => isActive(item));
+  const navHoverClasses =
+    'group relative px-3 xl:px-4 py-2 rounded-md text-footer xl:text-xl font-bold whitespace-nowrap text-text-950 hover:text-accent-800 hover:bg-accent-100 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200';
+
+  const underlineBar = (active: boolean) => (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute left-3 right-3 bottom-1 h-0.5 rounded-full bg-accent-700 origin-left transition-transform duration-200 ${
+        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+      }`}
+    />
+  );
 
   return (
     <header
       ref={headerRef}
       className="relative z-40 w-full bg-primary-50 border-b border-background-300 shadow-xs"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 lg:h-[120px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 lg:h-30 flex items-center justify-between gap-4">
         <Link href="/" className="group shrink-0 inline-flex flex-col justify-center">
           <span className="font-heading font-bold text-2xl sm:text-3xl text-text-950 tracking-tight leading-tight group-hover:text-accent-800 transition-colors whitespace-nowrap">
             Khursheed Wani
@@ -77,7 +87,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        {/* Desktop Navigation: Essential Bold Links + More Dropdown */}
+        {/* Desktop Navigation: Dedicated Page Links with Clear Hover Effect + More Dropdown */}
         <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
           {PRIMARY_NAV_ITEMS.map((item) => {
             const active = isActive(item);
@@ -88,10 +98,14 @@ export default function SiteHeader() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 xl:px-4 py-2 rounded-md text-footer xl:text-xl font-bold whitespace-nowrap text-text-950 hover:bg-primary-100 hover:text-accent-800 transition-all duration-150 inline-flex items-center gap-1.5"
+                  className={`${navHoverClasses} inline-flex items-center gap-1.5`}
                 >
                   <span>{item.label}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-accent-800 shrink-0" aria-hidden="true" />
+                  <ExternalLink
+                    className="w-3.5 h-3.5 text-accent-800 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  {underlineBar(false)}
                 </a>
               );
             }
@@ -100,28 +114,23 @@ export default function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`px-3 xl:px-4 py-2 rounded-md text-footer xl:text-xl font-bold whitespace-nowrap transition-all duration-150 ${
-                  active
-                    ? 'bg-accent-700 text-background-50 shadow-xs'
-                    : 'text-text-950 hover:bg-primary-100 hover:text-accent-800'
-                }`}
+                className={`${navHoverClasses} ${active ? 'text-accent-800' : ''}`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {underlineBar(active)}
               </Link>
             );
           })}
 
-          {/* More Dropdown for Secondary Pages */}
+          {/* More Dropdown for Secondary Dedicated Pages */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setMoreOpen((prev) => !prev)}
               aria-expanded={moreOpen}
               aria-haspopup="true"
-              className={`px-3 xl:px-4 py-2 rounded-md text-footer xl:text-xl font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-all duration-150 cursor-pointer ${
-                isMoreActive || moreOpen
-                  ? 'bg-primary-200 text-text-950'
-                  : 'text-text-950 hover:bg-primary-100 hover:text-accent-800'
+              className={`${navHoverClasses} inline-flex items-center gap-1.5 cursor-pointer ${
+                moreOpen ? 'bg-accent-100 text-accent-800' : ''
               }`}
             >
               <span>More</span>
@@ -131,6 +140,7 @@ export default function SiteHeader() {
                 }`}
                 aria-hidden="true"
               />
+              {underlineBar(moreOpen)}
             </button>
 
             {moreOpen && (
@@ -143,10 +153,8 @@ export default function SiteHeader() {
                       href={item.href}
                       onClick={() => setMoreOpen(false)}
                       aria-current={active ? 'page' : undefined}
-                      className={`block px-4 py-2.5 text-base font-bold transition-colors ${
-                        active
-                          ? 'bg-accent-700 text-background-50'
-                          : 'text-text-950 hover:bg-primary-100 hover:text-accent-800'
+                      className={`block px-4 py-2.5 text-base font-bold transition-all duration-150 hover:bg-accent-100 hover:text-accent-800 hover:pl-5 ${
+                        active ? 'text-accent-800' : 'text-text-950'
                       }`}
                     >
                       {item.label}
@@ -164,7 +172,7 @@ export default function SiteHeader() {
           onClick={() => setDrawerOpen((prev) => !prev)}
           aria-expanded={drawerOpen}
           aria-label={drawerOpen ? 'Close menu' : 'Open menu'}
-          className="lg:hidden inline-flex items-center gap-2 px-4 h-11 rounded-md border border-background-300 bg-background-50 hover:bg-secondary-100 text-sm font-bold text-text-950 shadow-xs transition-colors shrink-0 cursor-pointer"
+          className="lg:hidden inline-flex items-center gap-2 px-4 h-11 rounded-md border border-background-300 bg-background-50 hover:bg-accent-100 hover:text-accent-800 text-sm font-bold text-text-950 shadow-xs transition-colors shrink-0 cursor-pointer"
         >
           {drawerOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           <span>{drawerOpen ? 'Close' : 'Menu'}</span>
@@ -188,7 +196,7 @@ export default function SiteHeader() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setDrawerOpen(false)}
-                      className="px-3.5 py-2.5 rounded-md font-bold text-text-950 hover:bg-primary-100 transition-colors inline-flex items-center justify-between"
+                      className="px-3.5 py-2.5 rounded-md font-bold text-text-950 hover:bg-accent-100 hover:text-accent-800 transition-colors inline-flex items-center justify-between"
                     >
                       <span>{item.label}</span>
                       <ExternalLink className="w-4 h-4 text-accent-800 shrink-0" aria-hidden="true" />
@@ -202,10 +210,8 @@ export default function SiteHeader() {
                     href={item.href}
                     onClick={() => setDrawerOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`px-3.5 py-2.5 rounded-md font-bold transition-colors ${
-                      active
-                        ? 'bg-accent-700 text-background-50'
-                        : 'text-text-950 hover:bg-primary-100'
+                    className={`px-3.5 py-2.5 rounded-md font-bold transition-colors hover:bg-accent-100 hover:text-accent-800 ${
+                      active ? 'text-accent-800' : 'text-text-950'
                     }`}
                   >
                     {item.label}

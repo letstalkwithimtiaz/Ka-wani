@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { ANNOUNCEMENTS, PAPERS, SITE_CONFIG } from '@/src/data/mockData';
+import { ANNOUNCEMENTS, BOOKS_CATALOG, PAPERS, SITE_CONFIG } from '@/src/data/mockData';
 
 export const dynamic = 'force-static';
 
@@ -63,6 +63,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const bookRoutes: MetadataRoute.Sitemap = BOOKS_CATALOG.map((book) => ({
+    url: `${baseUrl}/books/${book.slug}/`,
+    lastModified: new Date('2026-12-10'),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
   const newsRoutes: MetadataRoute.Sitemap = ANNOUNCEMENTS.map((item) => ({
     url: `${baseUrl}/news/${item.slug}/`,
     lastModified: new Date('2026-12-10'),
@@ -77,5 +84,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...newsRoutes, ...paperRoutes];
+  return [...staticRoutes, ...bookRoutes, ...newsRoutes, ...paperRoutes];
 }

@@ -4,18 +4,20 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import {
   ANNOUNCEMENTS,
   IMPORTANT_LINKS,
+  SERVICES_INTRO_CONTENT,
   SITE_CONFIG,
   WHAT_WE_OFFER,
 } from '@/src/data/mockData';
 import HeroCarouselClient from '@/src/components/HeroCarouselClient';
 import IndexingMarquee from '@/src/components/IndexingMarquee';
 import ServicesTree from '@/src/components/ServicesTree';
+import WhatsNewTickerClient from '@/src/components/WhatsNewTickerClient';
 import RevealOnScroll from '@/src/components/RevealOnScroll';
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.journalName} | Academic Books & Connected OJS Journals`,
   description:
-    'Khursheed Wani Journal — Introduction portal to published books, connected Open Journal Systems (OJS) journals, latest announcements, and scholarly services.',
+    'Khursheed Wani Journal — Introduction portal to published books, connected Open Journal Systems (OJS) journals, latest announcements, and manuscript preparation services.',
   alternates: {
     canonical: '/',
   },
@@ -23,7 +25,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const latestNews = ANNOUNCEMENTS.slice(0, 10);
-  const introServices = WHAT_WE_OFFER.slice(0, 4);
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
@@ -46,7 +47,7 @@ export default function HomePage() {
       {/* 1b. Horizontal Publisher & Indexing Platforms Marquee (200px height with names + colored icons) */}
       <IndexingMarquee />
 
-      {/* 2. What Is New (Intro) — 10 Compact Notices with Glowing Gradient + NEW Badges */}
+      {/* 2. What Is New (Intro) — 10 Compact Notices with Infinite Interval Auto-Scroll */}
       <section
         id="what-is-new"
         aria-labelledby="what-is-new-heading"
@@ -62,65 +63,23 @@ export default function HomePage() {
                 What Is New
               </h2>
               <p className="text-base text-text-800 max-w-2xl">
-                Quick highlights from our latest print releases and journal notices. Open any item or view the dedicated notices page.
+                Quick highlights from our latest print releases and journal notices. Open any item or visit the dedicated What Is New page.
               </p>
             </div>
             <Link
               href="/news/"
               className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50 shadow-sm shrink-0 self-start sm:self-auto"
             >
-              <span>All News &amp; Notices</span>
+              <span>What Is New</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="bg-primary-50 border border-background-300 rounded-lg overflow-hidden shadow-md">
-            <div className="px-6 py-4 bg-text-950 text-background-50 flex items-center justify-between gap-4 border-b border-primary-700/40">
-              <span className="text-base font-bold">Latest Notices</span>
-            </div>
-
-            <ul
-              aria-label="Scrollable list of announcements"
-              className="h-[320px] overflow-y-auto divide-y divide-background-200 px-6"
-            >
-              {latestNews.map((item, idx) => {
-                const isLatest = idx < 3;
-                return (
-                  <li key={item.id}>
-                    <Link
-                      href={`/news/${item.slug}/`}
-                      className="group py-2 flex items-center justify-between gap-4 text-left transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center gap-2 min-w-0">
-                        {isLatest && (
-                          <span className="news-new-badge animate-pulse shrink-0">
-                            NEW
-                          </span>
-                        )}
-                        <span
-                          className={`text-sm font-bold leading-6 transition-colors ${
-                            isLatest
-                              ? 'news-glow-text group-hover:opacity-85'
-                              : 'text-text-950 group-hover:text-accent-800'
-                          }`}
-                        >
-                          {item.title}
-                        </span>
-                      </div>
-                      <ArrowRight
-                        className="w-4 h-4 shrink-0 text-accent-800 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <WhatsNewTickerClient notices={latestNews} />
         </RevealOnScroll>
       </section>
 
-      {/* 3. What We Offer — Alternating Left & Right Tree Branch Structure */}
+      {/* 3. What We Offer (Homepage Intro) — Good editing leads to a great manuscript */}
       <section
         id="what-we-offer"
         aria-labelledby="what-we-offer-heading"
@@ -128,31 +87,40 @@ export default function HomePage() {
       >
         <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
-            <div className="space-y-2">
+            <div className="space-y-3 max-w-3xl">
               <h2
                 id="what-we-offer-heading"
                 className="text-2xl sm:text-3xl font-bold text-text-950"
               >
-                What We Offer
+                What We Offer — {SERVICES_INTRO_CONTENT.headline}
               </h2>
-              <p className="text-base text-text-800 max-w-2xl">
-                An overview of our direct monograph editions, library supply, and connected OJS journal services.
+              <p className="text-base text-text-800 leading-relaxed">
+                {SERVICES_INTRO_CONTENT.leadParagraphs[0]}
+              </p>
+              <p className="text-base text-text-900 font-bold">
+                {SERVICES_INTRO_CONTENT.reachOutPrompt}{' '}
+                <Link
+                  href="/services/#service-inquiry-form"
+                  className="text-accent-800 hover:text-primary-800 underline underline-offset-4 transition-colors"
+                >
+                  {SERVICES_INTRO_CONTENT.reachOutLinkText}
+                </Link>
               </p>
             </div>
             <Link
               href="/services/"
               className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50 shadow-sm shrink-0 self-start sm:self-auto"
             >
-              <span>Explore All Services</span>
+              <span>Explore Services</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
-          <ServicesTree items={introServices} />
+          <ServicesTree items={WHAT_WE_OFFER} />
         </RevealOnScroll>
       </section>
 
-      {/* 4. Important Links — Simple Single-Line Links with Micro-Interactions (No Cards) */}
+      {/* 4. Important Links — Simple Single-Line Dedicated Page Links for Navigation & SEO */}
       <section
         id="important-links"
         aria-labelledby="important-links-heading"
@@ -171,7 +139,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2">
             {IMPORTANT_LINKS.map((item) => (
               <li key={item.label} className="border-b border-background-200">
                 {item.external ? (

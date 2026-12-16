@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
 export interface ServiceTreeItem {
+  number?: string;
   title: string;
   description: string;
 }
@@ -22,7 +23,9 @@ export default function ServicesTree({ items }: ServicesTreeProps) {
       <div className="space-y-8">
         {items.map((offer, idx) => {
           const isLeft = idx % 2 === 0;
-          const nodeLabel = String(idx + 1).padStart(2, '0');
+          const nodeLabel = offer.number
+            ? offer.number.replace('.', '')
+            : String(idx + 1).padStart(2, '0');
 
           return (
             <div
@@ -31,7 +34,7 @@ export default function ServicesTree({ items }: ServicesTreeProps) {
             >
               {/* Mobile Trunk Node */}
               <div
-                className="md:hidden absolute -left-8 top-6 w-6 h-6 rounded-full bg-primary-500 border-2 border-background-50 text-text-950 font-mono text-xs font-bold flex items-center justify-center shadow-xs"
+                className="md:hidden absolute -left-8 top-2 w-6 h-6 rounded-full bg-primary-500 border-2 border-background-50 text-text-950 font-mono text-xs font-bold flex items-center justify-center shadow-xs"
                 aria-hidden="true"
               >
                 {idx + 1}
@@ -45,7 +48,7 @@ export default function ServicesTree({ items }: ServicesTreeProps) {
                 {nodeLabel}
               </div>
 
-              {/* Alternating Branch Card: Left for even indices, Right for odd indices */}
+              {/* Alternating Unboxed Branch Content: Left for even indices, Right for odd indices */}
               <div
                 className={`relative ${
                   isLeft
@@ -53,7 +56,7 @@ export default function ServicesTree({ items }: ServicesTreeProps) {
                     : 'md:col-start-2 md:pl-12'
                 }`}
               >
-                {/* Horizontal Branch Stem from Center Trunk to Card */}
+                {/* Horizontal Branch Stem from Center Trunk to Item */}
                 <span
                   className={`hidden md:block absolute top-1/2 -translate-y-1/2 h-px w-8 bg-primary-400 ${
                     isLeft ? 'right-4' : 'left-4'
@@ -61,10 +64,10 @@ export default function ServicesTree({ items }: ServicesTreeProps) {
                   aria-hidden="true"
                 />
 
-                <article className="group bg-primary-50 border border-background-300 hover:border-primary-500 rounded-lg p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-left space-y-2">
+                <article className="group py-2 text-left space-y-2">
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="w-5 h-5 text-accent-800 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
+                      className="w-5 h-5 text-accent-800 shrink-0 mt-1 transition-transform duration-200 group-hover:scale-110"
                       aria-hidden="true"
                     />
                     <h3 className="text-xl font-bold text-text-950 leading-snug">

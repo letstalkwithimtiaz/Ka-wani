@@ -1,67 +1,156 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
-import { OJS_EXTERNAL_URL, SITE_CONFIG, WHAT_WE_OFFER } from '@/src/data/mockData';
+import { Suspense } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import {
+  SERVICES_INTRO_CONTENT,
+  SITE_CONFIG,
+  WHAT_WE_OFFER,
+} from '@/src/data/mockData';
 import Breadcrumb from '@/src/components/Breadcrumb';
-import ServicesTree from '@/src/components/ServicesTree';
+import ContactFormClient from '@/src/components/ContactFormClient';
 
 export const metadata: Metadata = {
-  title: 'What We Offer — Scholarly & Book Services',
-  description: `Explore direct book orders, university library supply, connected OJS journal access, edited volume publishing, and academic seminars offered by ${SITE_CONFIG.journalName}.`,
+  title: 'Services — Good Editing Leads to a Great Manuscript',
+  description:
+    'World Biologica pre-submission manuscript preparation services: English language editing, translation with editing, manuscript formatting, Figure & Table Services, and Turnitin similarity review.',
   alternates: {
     canonical: '/services/',
   },
   openGraph: {
-    title: `What We Offer | ${SITE_CONFIG.journalName}`,
-    description: 'Academic book supply, institutional library services, and connected OJS journal publishing.',
+    title: `Services | ${SITE_CONFIG.journalName}`,
+    description:
+      'Editing, proofreading, formatting, Figure Services, Table Services, and Turnitin Similarity Review Report.',
   },
 };
 
 export default function ServicesPage() {
+  const servicesJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: `Services — ${SITE_CONFIG.journalName}`,
+    description: SERVICES_INTRO_CONTENT.leadParagraphs[0],
+    url: `${SITE_CONFIG.siteUrl.replace(/\/$/, '')}/services/`,
+    itemListElement: WHAT_WE_OFFER.map((service, index) => ({
+      '@type': 'Offer',
+      position: index + 1,
+      itemOffered: {
+        '@type': 'Service',
+        name: service.title,
+        description: service.description,
+      },
+    })),
+  };
+
   return (
     <>
-      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'What We Offer' }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-background-300">
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl font-bold text-text-950">
-              What We Offer
-            </h1>
-            <p className="text-base text-text-800 max-w-3xl leading-relaxed">
-              Structured publishing, direct print monograph supply, connected open-access journal distribution, and scholarly advisory services.
-            </p>
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-left">
+        {/* Open Editorial Intro (No Boxes) */}
+        <header className="space-y-6 pb-8 border-b border-background-300">
+          <h1 className="text-3xl sm:text-4xl font-bold text-text-950 leading-tight">
+            {SERVICES_INTRO_CONTENT.headline}
+          </h1>
+
+          <p className="text-base sm:text-xl font-bold text-text-900 leading-relaxed">
+            {SERVICES_INTRO_CONTENT.reachOutPrompt}{' '}
+            <a
+              href="#service-inquiry-form"
+              className="text-accent-800 hover:text-primary-800 underline underline-offset-4 transition-colors"
+            >
+              {SERVICES_INTRO_CONTENT.reachOutLinkText}
+            </a>
+          </p>
+
+          <div className="space-y-4 text-base text-text-900 leading-relaxed">
+            {SERVICES_INTRO_CONTENT.leadParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-
-          <Link
-            href="/contact/"
-            className="btn-base bg-accent-700 hover:bg-accent-800 text-background-50 shadow-sm shrink-0 self-start sm:self-auto"
-          >
-            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Contact Author Desk</span>
-          </Link>
         </header>
 
-        <ServicesTree items={WHAT_WE_OFFER} />
+        {/* Unboxed Service Sections 01 - 05 */}
+        <section aria-label="Manuscript Editing and Formatting Services" className="space-y-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-accent-800 leading-snug">
+            {SERVICES_INTRO_CONTENT.packageBanner}
+          </h2>
 
-        <div className="pt-4 flex flex-wrap items-center gap-4">
-          <Link
-            href="/books/"
-            className="btn-base bg-primary-500 hover:bg-primary-600 text-text-950 shadow-sm"
+          <div className="divide-y divide-background-300">
+            {WHAT_WE_OFFER.map((service) => (
+              <article
+                key={service.slug}
+                id={service.slug}
+                className="py-8 first:pt-2 space-y-4"
+              >
+                <div className="space-y-1">
+                  <span className="block font-mono text-xl font-bold text-accent-800">
+                    {service.number}
+                  </span>
+                  <h3 className="text-2xl font-bold text-text-950 leading-snug">
+                    {service.title}
+                  </h3>
+                </div>
+
+                {service.paragraphs && (
+                  <div className="space-y-4 text-base text-text-900 leading-relaxed">
+                    {service.paragraphs.map((text) => (
+                      <p key={text}>{text}</p>
+                    ))}
+                  </div>
+                )}
+
+                {service.bullets && (
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 pt-2">
+                    {service.bullets.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-base text-text-900 leading-relaxed"
+                      >
+                        <CheckCircle2
+                          className="w-5 h-5 text-accent-800 shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing Prompt & Inline Unboxed Manuscript Assistance Form */}
+        <section
+          id="service-inquiry-form"
+          aria-labelledby="services-form-prompt"
+          className="pt-8 border-t border-background-300 space-y-8"
+        >
+          <p
+            id="services-form-prompt"
+            className="text-xl font-bold text-text-950 leading-relaxed"
           >
-            <span>Explore Books &amp; Editions</span>
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-          <a
-            href={OJS_EXTERNAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-base border border-background-300 bg-background-100 hover:bg-secondary-100 text-text-950 shadow-xs"
+            {SERVICES_INTRO_CONTENT.closingPrompt}
+          </p>
+
+          <Suspense
+            fallback={
+              <div className="h-72 border-t border-background-200 animate-pulse" />
+            }
           >
-            <span>Open Journal (OJS Portal)</span>
-            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
+            <ContactFormClient
+              unboxed
+              heading="Manuscript & Publication Assistance Form"
+              subheading="Share your manuscript field, target journal or book, and editing requirements."
+              defaultTopic="Manuscript Editing & Services"
+            />
+          </Suspense>
+        </section>
       </div>
     </>
   );
