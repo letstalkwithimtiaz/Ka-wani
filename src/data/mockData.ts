@@ -1345,7 +1345,7 @@ export const HERO_SLIDES = [
     caption:
       'Access the latest issues of Wani Inventum on our Open Journal Systems platform alongside peer-reviewed edited volumes and botanical reference works.',
     image: '/images/hero-microscopy-flora.jpg',
-    primaryHref: '/journals/',
+    primaryHref: OJS_EXTERNAL_URL,
     primaryCta: 'Explore Latest Journals',
     secondaryHref: '/services/',
     secondaryCta: 'Explore Services',
@@ -1425,27 +1425,7 @@ export const WHAT_WE_OFFER = [
 
 export const IMPORTANT_LINKS = [
   {
-    label: 'What Is New',
-    href: '/news/',
-    description: 'Latest releases, print notices, and seminar announcements.',
-  },
-  {
-    label: 'What We Offer',
-    href: '/services/',
-    description: 'Publishing services, bulk library orders, and academic advisory.',
-  },
-  {
-    label: 'Books & Editions',
-    href: '/books/',
-    description: 'Published monographs, field atlases, ISBN records, and purchase inquiries.',
-  },
-  {
-    label: 'Latest Journals',
-    href: '/journals/',
-    description: 'Open-access journal directory connected directly to OJS.',
-  },
-  {
-    label: 'Journals (OJS Portal)',
+    label: 'Journal',
     href: 'https://playful-darkgreen-turkey-58.hostingersite.com/index.php/alifbookstore/index',
     description: 'Read Wani Inventum issues live on Open Journal Systems.',
     external: true,

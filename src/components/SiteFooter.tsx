@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Mail, MapPin, CheckCircle2, ExternalLink } from 'lucide-react';
-import { IMPORTANT_LINKS, OJS_EXTERNAL_URL, SITE_CONFIG } from '@/src/data/mockData';
+import { IMPORTANT_LINKS, SITE_CONFIG } from '@/src/data/mockData';
 
 export default function SiteFooter() {
   const [email, setEmail] = useState('');
@@ -47,7 +47,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* 2. Quick Links (Centered 16px Roboto) */}
+        {/* 2. Quick Links Stacked in a Clean Vertical Column */}
         <nav
           aria-label="Footer Quick Links"
           className="pt-8 border-t border-primary-800/60 space-y-4 text-center"
@@ -55,7 +55,7 @@ export default function SiteFooter() {
           <h3 className="font-roboto font-bold text-footer text-primary-300">
             Quick Links
           </h3>
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-footer text-background-200">
+          <ul className="flex flex-col items-center gap-2 text-footer text-background-200">
             {IMPORTANT_LINKS.map((item) => (
               <li key={item.label}>
                 {item.external ? (
@@ -78,7 +78,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
 
-        {/* 3. Newsletter Subscription Last Below Quick Links (Inline Input & Subscribe Button, 16px Roboto) */}
+        {/* 3. Newsletter Subscription Last Below Quick Links (Inline Input & Subscribe Button) */}
         <div className="pt-8 border-t border-primary-800/60 max-w-xl mx-auto space-y-4 text-center">
           <div className="space-y-2">
             <h3 className="font-roboto font-bold text-footer text-background-50">
@@ -124,18 +124,21 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* Bottom Centered Copyright Strip (16px Roboto) */}
+      {/* Bottom Centered Copyright & Developer Backlink (16px Roboto) */}
       <div className="bg-primary-950 border-t border-primary-800/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col items-center justify-center gap-2 text-center text-footer text-background-200">
           <p>{SITE_CONFIG.copyrightNotice}</p>
-          <a
-            href={OJS_EXTERNAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary-300 hover:text-accent-300 transition-colors"
-          >
-            OJS Platform · Wani Inventum
-          </a>
+          <p className="text-footer text-background-200">
+            Developed by{' '}
+            <a
+              href="https://imtiyazkumar.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-accent-300 hover:text-accent-200 underline underline-offset-4 transition-colors"
+            >
+              Imtiyaz Kumar
+            </a>
+          </p>
         </div>
       </div>
     </footer>

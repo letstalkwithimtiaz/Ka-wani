@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import {
   ANNOUNCEMENTS,
   IMPORTANT_LINKS,
@@ -9,6 +9,7 @@ import {
 } from '@/src/data/mockData';
 import HeroCarouselClient from '@/src/components/HeroCarouselClient';
 import IndexingMarquee from '@/src/components/IndexingMarquee';
+import ServicesTree from '@/src/components/ServicesTree';
 import RevealOnScroll from '@/src/components/RevealOnScroll';
 
 export const metadata: Metadata = {
@@ -76,9 +77,6 @@ export default function HomePage() {
           <div className="bg-primary-50 border border-background-300 rounded-lg overflow-hidden shadow-md">
             <div className="px-6 py-4 bg-text-950 text-background-50 flex items-center justify-between gap-4 border-b border-primary-700/40">
               <span className="text-base font-bold">Latest Notices</span>
-              <span className="text-xs font-mono text-primary-300 tabular-nums">
-                Top {latestNews.length} News
-              </span>
             </div>
 
             <ul
@@ -122,13 +120,13 @@ export default function HomePage() {
         </RevealOnScroll>
       </section>
 
-      {/* 3. What We Offer (Intro) — Concise Stacked Vertical Grid Linking to Dedicated Services Page */}
+      {/* 3. What We Offer — Alternating Left & Right Tree Branch Structure */}
       <section
         id="what-we-offer"
         aria-labelledby="what-we-offer-heading"
         className="bg-background-100/70 py-16"
       >
-        <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
             <div className="space-y-2">
               <h2
@@ -150,43 +148,18 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4">
-            {introServices.map((offer, idx) => (
-              <div
-                key={offer.title}
-                className="bg-primary-50 border border-background-300 rounded-lg p-6 flex flex-col sm:flex-row sm:items-start gap-4 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="w-8 h-8 rounded-md bg-accent-100 border border-accent-300 text-accent-800 font-mono text-xs font-bold flex items-center justify-center tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <CheckCircle2
-                    className="w-5 h-5 text-accent-800 shrink-0"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="space-y-1 min-w-0">
-                  <h3 className="text-xl font-bold text-text-950 leading-snug">
-                    {offer.title}
-                  </h3>
-                  <p className="text-sm text-text-800 leading-relaxed">
-                    {offer.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ServicesTree items={introServices} />
         </RevealOnScroll>
       </section>
 
-      {/* 4. Important Links — Multi-Page Portal Directory (Intro Cards to Dedicated Pages) */}
+      {/* 4. Important Links — Simple Single-Line Links with Micro-Interactions (No Cards) */}
       <section
         id="important-links"
         aria-labelledby="important-links-heading"
         className="bg-background-50 py-16"
       >
         <RevealOnScroll className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 pb-4">
+          <div className="space-y-2">
             <h2
               id="important-links-heading"
               className="text-2xl sm:text-3xl font-bold text-text-950"
@@ -194,59 +167,45 @@ export default function HomePage() {
               Important Links
             </h2>
             <p className="text-base text-text-800 max-w-2xl">
-              Navigate directly to our dedicated pages for books, connected journals, announcements, editorial policies, and inquiries.
+              Direct navigation to our dedicated pages and connected OJS platform.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {IMPORTANT_LINKS.map((item) =>
-              item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group bg-primary-50 border border-background-300 hover:border-primary-500 rounded-lg p-6 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xl font-bold text-text-950 group-hover:text-accent-800 transition-colors">
-                        {item.label}
-                      </span>
-                      <ExternalLink
-                        className="w-4 h-4 shrink-0 text-accent-800"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="text-sm text-text-800 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </a>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group bg-primary-50 border border-background-300 hover:border-primary-500 rounded-lg p-6 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xl font-bold text-text-950 group-hover:text-accent-800 transition-colors">
-                        {item.label}
-                      </span>
-                      <ArrowRight
-                        className="w-4 h-4 shrink-0 text-accent-800 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="text-sm text-text-800 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </Link>
-              )
-            )}
-          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
+            {IMPORTANT_LINKS.map((item) => (
+              <li key={item.label} className="border-b border-background-200">
+                {item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group py-3 flex items-center justify-between gap-3 text-base font-bold text-text-950 hover:text-accent-800 transition-colors"
+                  >
+                    <span className="truncate transition-transform duration-200 group-hover:translate-x-1">
+                      {item.label}
+                    </span>
+                    <ExternalLink
+                      className="w-4 h-4 shrink-0 text-accent-800 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="group py-3 flex items-center justify-between gap-3 text-base font-bold text-text-950 hover:text-accent-800 transition-colors"
+                  >
+                    <span className="truncate transition-transform duration-200 group-hover:translate-x-1">
+                      {item.label}
+                    </span>
+                    <ArrowRight
+                      className="w-4 h-4 shrink-0 text-accent-800 transition-transform duration-200 group-hover:translate-x-1.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
         </RevealOnScroll>
       </section>
     </>

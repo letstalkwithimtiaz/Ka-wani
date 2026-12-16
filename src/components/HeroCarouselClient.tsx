@@ -79,16 +79,31 @@ export default function HeroCarouselClient() {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-                <Link
-                  href={slide.primaryHref}
-                  className="btn-base bg-primary-500 hover:bg-primary-400 text-text-950 shadow-md group"
-                >
-                  <span>{slide.primaryCta}</span>
-                  <ArrowRight
-                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+                {slide.primaryHref.startsWith('http') ? (
+                  <a
+                    href={slide.primaryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-base bg-primary-500 hover:bg-primary-400 text-text-950 shadow-md group"
+                  >
+                    <span>{slide.primaryCta}</span>
+                    <ArrowRight
+                      className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : (
+                  <Link
+                    href={slide.primaryHref}
+                    className="btn-base bg-primary-500 hover:bg-primary-400 text-text-950 shadow-md group"
+                  >
+                    <span>{slide.primaryCta}</span>
+                    <ArrowRight
+                      className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                )}
                 <Link
                   href={slide.secondaryHref}
                   className="btn-base border border-accent-400/60 bg-accent-950/65 hover:bg-accent-800 text-background-50 shadow-md"
